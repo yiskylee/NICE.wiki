@@ -1,2 +1,2 @@
 Welcome to the NICE wiki!
-[Project Presentation](files/derivative.pdf "KDAC Equation 8")
+[KDAC Equation 8](derivative.pdf "KDAC Equation 8")
