@@ -1,0 +1,97 @@
+% --------------------------------------------------------------
+% This is all preamble stuff that you don't have to worry about.
+% Head down to where it says "Start here"
+% --------------------------------------------------------------
+ 
+\documentclass[12pt]{article}
+ 
+\usepackage[margin=1in]{geometry} 
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage{hyperref}
+ 
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+ 
+\newenvironment{theorem}[2][Theorem]{\begin{trivlist}
+\item[\hskip \labelsep {\bfseries #1}\hskip \labelsep {\bfseries 
+#2.}]}{\end{trivlist}}
+\newenvironment{lemma}[2][Lemma]{\begin{trivlist}
+\item[\hskip \labelsep {\bfseries #1}\hskip \labelsep {\bfseries 
+#2.}]}{\end{trivlist}}
+\newenvironment{exercise}[2][Exercise]{\begin{trivlist}
+\item[\hskip \labelsep {\bfseries #1}\hskip \labelsep {\bfseries 
+#2.}]}{\end{trivlist}}
+\newenvironment{reflection}[2][Reflection]{\begin{trivlist}
+\item[\hskip \labelsep {\bfseries #1}\hskip \labelsep {\bfseries 
+#2.}]}{\end{trivlist}}
+\newenvironment{proposition}[2][Proposition]{\begin{trivlist}
+\item[\hskip \labelsep {\bfseries #1}\hskip \labelsep {\bfseries 
+#2.}]}{\end{trivlist}}
+\newenvironment{corollary}[2][Corollary]{\begin{trivlist}
+\item[\hskip \labelsep {\bfseries #1}\hskip \labelsep {\bfseries 
+#2.}]}{\end{trivlist}}
+ 
+\begin{document}
+ 
+% --------------------------------------------------------------
+%                         Start here
+% --------------------------------------------------------------
+ 
+%\renewcommand{\qedsymbol}{\filledbox}
+ 
+\newcommand{\gofw}[1]{exp(-\frac{w_{#1}^TA_{ij}w_{#1}}{2\sigma^2})}
+\newcommand{\parDer}[2]{\frac{\partial #1}{\partial #2}}
+
+\title{KDAC Equation (8)}%replace X with the appropriate number
+\date{} 
+\maketitle
+
+\section{Introduction}
+This is the deduction of equation 8 for the KDAC paper at 
+\url{http://people.eecs.berkeley.edu/~jordan/papers/niu-dy-jordan-pami.pdf}
+
+\begin{equation*}
+\Phi(\alpha) = f(w_{k+1}),
+\end{equation*}
+where
+\begin{equation*}
+w_{k+1} = \sqrt{1-\alpha^2}w_k + \alpha \nabla f_{\bot} 
+\end{equation*}
+and
+\begin{align*}
+f(w_k) 
+&= \sum_{ij}\gamma_{ij}k(w_kx_i, w_kx_j)\\
+&= \sum_{ij}\gamma_{ij} \gofw{1} \gofw{2} \ldots \gofw{k}
+\end{align*}
+Derivative of $\Phi(\alpha)$ is:
+\begin{align*}
+\Phi^{\prime}(\alpha) = \parDer{\Phi(\alpha)}{\alpha}
+&= \nabla f(w_{k+1})^T \frac{\partial w_{k+1}}{\partial \alpha} \\
+&= \nabla 
+f(w_{k+1})^T[\frac{1}{2}{(1-\alpha^2)}^{-\frac{1}{2}}(-2\alpha)w_k+\nabla 
+f_{\bot}]\\
+&= \nabla 
+f(w_{k+1})^T[\frac{-\alpha}{\sqrt{1-\alpha^2}}w_k+\nabla f_{\bot}],
+\end{align*}
+when $\alpha=0$
+\begin{equation*}
+\Phi'(0) = \nabla f(w_k)^T\nabla f_\bot,
+\end{equation*}
+where
+\begin{equation*}
+\nabla f(w_k) 
+= \sum_{ij}-\gamma_{ij}\frac{1}{\sigma^2}g(w_1)g(w_2) \ldots g(w_{k-1}) 
+\gofw{k}A_{ij}w_k,
+\end{equation*}
+where
+\begin{equation*}
+g(w_k) = \gofw{k}
+\end{equation*}
+
+ 
+ 
+% --------------------------------------------------------------
+%     You don't have to mess with anything below this line.
+% --------------------------------------------------------------
+ 
+\end{document}
